@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Martha Elisabeth</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #c9bfe6;
+    color: #2b2350;
+    font-family: "Times New Roman", Times, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  #lock { text-align: center; padding: 24px; }
+  #lock form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+  }
+  #lock label {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 26px;
+    color: #2e3a63;
+  }
+  #pw {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 26px;
+    letter-spacing: 4px;
+    width: 220px;
+    padding: 6px 10px;
+    background: #f3d9ef;
+    color: #2b2350;
+    border: 3px solid #2a1f2e;
+    border-radius: 0;
+    outline: none;
+  }
+  #pw:focus { background: #f7e3f3; }
+  #msg {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    height: 18px;
+    margin-top: 14px;
+    color: #6b2f5c;
+  }
+  .shake { animation: shake .3s; }
+  @keyframes shake {
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  #content { display: none; text-align: center; padding: 24px; }
+  #content h1 {
+    font-weight: normal;
+    font-size: clamp(40px, 9vw, 96px);
+    margin: 0;
+  }
+  body.open #lock { display: none; }
+  body.open #content { display: block; }
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <form id="f" autocomplete="off">
+    <label for="pw">Password:</label>
+    <input id="pw" type="password" inputmode="numeric" autofocus>
+  </form>
+  <div id="msg"></div>
+</div>
+
+<div id="content">
+  <h1>Martha Elisabeth</h1>
+</div>
+
+<script>
+  // Only the SHA-256 hash of the code is stored here, not the code itself.
+  var HASH = "679b0ecadd205e5143506d637aaec6849987ae11c8c8280fb79f4d1080326eec";
+
+  async function sha256(text) {
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(function (b) {
+      return b.toString(16).padStart(2, "0");
+    }).join("");
+  }
+
+  function unlock() {
+    document.body.classList.add("open");
+  }
+
+  if (sessionStorage.getItem("me-ok") === HASH) unlock();
+
+  var form = document.getElementById("f");
+  var pw = document.getElementById("pw");
+  var msg = document.getElementById("msg");
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (await sha256(pw.value) === HASH) {
+      sessionStorage.setItem("me-ok", HASH);
+      unlock();
+    } else {
+      msg.textContent = "Forkert kode";
+      pw.value = "";
+      form.classList.remove("shake");
+      void form.offsetWidth;
+      form.classList.add("shake");
+    }
+  });
+</script>
+</body>
+</html>
