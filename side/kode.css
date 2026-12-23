@@ -1,0 +1,19 @@
+/* Kodesiden, der ligger foran hele hjemmesiden, og overgangen ind i forsiden. */
+:root{
+  --kode-ud:.9s;     /* hvor længe kodefeltet er om at forsvinde */
+  --sort:.5s;        /* hvor længe skærmen er helt sort */
+  --ind:3s           /* hvor længe forsiden er om at tone frem */
+}
+#kode{display:none}
+.laast{overflow:hidden;background:#000}
+.laast #kode,.toner #kode{position:fixed;inset:0;z-index:100;display:block;background:#000;color:#fff}
+/* Siden er helt skjult og kan ikke trykkes på, før koden er rigtig */
+.laast body>:not(#kode){visibility:hidden!important}
+#kode form{position:absolute;left:0;right:0;top:38%;display:flex;align-items:baseline;justify-content:center;gap:12px;font-size:20px;transition:opacity var(--kode-ud) ease}
+/* Skriften skal være mindst 16px, ellers zoomer iPhone ind, når man trykker i feltet */
+#kode input{width:120px;padding:4px 2px;font:normal 400 20px/1.3 "Bodoni",serif;letter-spacing:.35em;color:#fff;background:none;border:0;border-bottom:1px solid #fff;border-radius:0;outline:0;-webkit-appearance:none;appearance:none;-webkit-text-security:disc}
+#kode p{position:absolute;left:0;right:0;top:calc(38% + 58px);margin:0;text-align:center}
+#kode form.ryst{animation:ryst .3s}
+@keyframes ryst{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.rigtig #kode form{opacity:0}
+.toner #kode{opacity:0;pointer-events:none;transition:opacity var(--ind) cubic-bezier(.45,0,.25,1)}

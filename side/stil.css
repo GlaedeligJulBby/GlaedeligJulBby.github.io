@@ -1,0 +1,107 @@
+/* Forsiden af hjemmesiden: Plakatnavnet, og Projects i fuld skærm. */
+@font-face{font-family:"Bodoni";font-weight:400;font-style:normal;src:url(skrift/bodoni-moda-400-normal.woff2);font-display:swap}
+@font-face{font-family:"Bodoni";font-weight:400;font-style:italic;src:url(skrift/bodoni-moda-400-italic.woff2);font-display:swap}
+:root{
+  --menu:16px;                          /* Projects, Clothing, Contact */
+  --lille:15px;                         /* al lille tekst */
+  --titel:clamp(20px,1.9vw,32px);       /* projekttitler */
+  --kig:.86;                            /* hvor meget af skærmen et projekt fylder. Resten er det næste. */
+  --kant:2vw;--top:92px;--bar:0px;--h:100vh
+}
+@supports(height:100dvh){:root{--h:100dvh}}
+/* Faste højder til sider, man scroller i. --h følger adresselinjen på mobil og må derfor ikke styre billeder, der scroller:
+   så skifter de størrelse midt i et swipe. --lille-h er skærmen med adresselinje, --stor-h er uden. */
+:root{--lille-h:calc(100vh - var(--bar));--stor-h:calc(100vh - var(--bar))}
+@supports(height:100svh){:root{--lille-h:calc(100svh - var(--bar));--stor-h:calc(100lvh - var(--bar))}}
+@media(max-width:800px){:root{--kant:16px;--top:84px}}
+/* Bløde skygger. Mange små trin langs en kurve i stedet for en lige linje, så man ikke kan se, hvor de begynder og slutter. */
+:root{
+  --skygge-top:rgba(0,0,0,0.86) 0%,rgba(0,0,0,0.845) 8.3%,rgba(0,0,0,0.802) 16.7%,rgba(0,0,0,0.734) 25%,rgba(0,0,0,0.645) 33.3%,rgba(0,0,0,0.541) 41.7%,rgba(0,0,0,0.43) 50%,rgba(0,0,0,0.319) 58.3%,rgba(0,0,0,0.215) 66.7%,rgba(0,0,0,0.126) 75%,rgba(0,0,0,0.058) 83.3%,rgba(0,0,0,0.015) 91.7%,rgba(0,0,0,0) 100%;
+  --skygge-bund:rgba(0,0,0,0) 0%,rgba(0,0,0,0.014) 8.3%,rgba(0,0,0,0.055) 16.7%,rgba(0,0,0,0.12) 25%,rgba(0,0,0,0.205) 33.3%,rgba(0,0,0,0.304) 41.7%,rgba(0,0,0,0.41) 50%,rgba(0,0,0,0.516) 58.3%,rgba(0,0,0,0.615) 66.7%,rgba(0,0,0,0.7) 75%,rgba(0,0,0,0.765) 83.3%,rgba(0,0,0,0.806) 91.7%,rgba(0,0,0,0.82) 100%;
+  --skygge-bund-mobil:rgba(0,0,0,0) 0%,rgba(0,0,0,0.013) 4.8%,rgba(0,0,0,0.052) 9.7%,rgba(0,0,0,0.114) 14.5%,rgba(0,0,0,0.195) 19.3%,rgba(0,0,0,0.289) 24.2%,rgba(0,0,0,0.39) 29%,rgba(0,0,0,0.491) 33.8%,rgba(0,0,0,0.585) 38.7%,rgba(0,0,0,0.666) 43.5%,rgba(0,0,0,0.728) 48.3%,rgba(0,0,0,0.767) 53.2%,rgba(0,0,0,0.78) 58%,rgba(0,0,0,0.86) 100%;
+  --skygge-forside:rgba(0,0,0,1),rgba(0,0,0,1) 12%,rgba(0,0,0,0.983) 19.3%,rgba(0,0,0,0.933) 26.7%,rgba(0,0,0,0.854) 34%,rgba(0,0,0,0.75) 41.3%,rgba(0,0,0,0.629) 48.7%,rgba(0,0,0,0.5) 56%,rgba(0,0,0,0.371) 63.3%,rgba(0,0,0,0.25) 70.7%,rgba(0,0,0,0.146) 78%,rgba(0,0,0,0.067) 85.3%,rgba(0,0,0,0.017) 92.7%,rgba(0,0,0,0) 100%
+}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#000;color:#fff;font:italic 400 var(--lille)/1.5 "Bodoni",serif;letter-spacing:.03em;-webkit-text-size-adjust:100%}
+body[data-view=clothing]{background:#fff;color:#000}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+/* Top */
+header{position:fixed;inset:0 0 auto;z-index:20;padding:14px var(--kant) 0;pointer-events:none}header a{pointer-events:auto}
+[data-view=clothing] header{color:#000;background:#fff}
+.navn{display:flex;justify-content:space-between;align-items:flex-end;gap:3vw}
+.navn .logo.m{width:153px}.navn .logo.e{width:192px}
+[data-view=forside] .navn{padding:4px 0}[data-view=forside] .navn .logo.m{width:43.04%}[data-view=forside] .navn .logo.e{width:54%}
+nav{display:flex;justify-content:space-between;margin-top:4px}
+nav a{padding:10px 0;font-size:var(--menu);line-height:1.2;text-decoration:none}nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px}
+[data-view=projects]::before,[data-view=contact]::before{content:"";position:fixed;inset:0 0 auto;height:236px;z-index:10;background:linear-gradient(var(--skygge-top));pointer-events:none}
+.view{display:none}
+[data-view=forside] #v-forside,[data-view=projects] #v-projects,[data-view=clothing] #v-clothing,[data-view=contact] #v-contact{display:block}
+/* Forside: sløjferne i navnet dykker ned i billedet */
+#v-forside{height:var(--h);padding-top:calc(var(--top) - 80px)}
+#v-forside div{position:relative;height:100%}#v-forside img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+#v-forside div::before{content:"";position:absolute;inset:0 0 auto;height:210px;background:linear-gradient(var(--skygge-forside))}
+/* Projects: hvert billede slutter lidt før bunden, så det næste titter op */
+.pr{position:relative;height:calc(var(--lille-h)*var(--kig));margin-bottom:10px;overflow:hidden;contain:layout paint}.pr:last-child{margin:0;height:var(--stor-h)}
+.pr>img,.pr>video,.pr>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pr>img{object-position:50% 20%}.pr>img.plakat{object-position:50% 50%}
+/* Videoen toner frem oven på stillbilledet, når den faktisk spiller */
+.pr>video,.pr>canvas{opacity:0;transition:opacity .7s}.pr>video.spiller,.pr>canvas.spiller{opacity:1}
+.pr::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(var(--skygge-bund));pointer-events:none}
+.ti,.inf{position:absolute;z-index:2;bottom:24px;font-style:normal;letter-spacing:.05em}.ti{left:var(--kant);max-width:31vw}
+.pr h2{font:400 var(--titel)/1.2 "Bodoni";letter-spacing:.24em;text-transform:uppercase;margin:0}.ti span{display:block;margin-top:.6em}
+.inf{left:50%;transform:translateX(-50%);width:min(32vw,440px);text-align:center}.inf p{margin:0 0 .4em}.inf p:last-child{margin:0}.inf a{display:inline-block;padding:4px 0}
+/* Låst udgave (standard). Skriv LAAS = false ved siden af BASE i index.html for at få Kigget tilbage. Hvert projekt fylder hele skærmen, og scroll stopper ved det næste.
+   Der scrolles inde i #v-projects, så adresselinjen på mobil bliver stående. */
+[data-laas] #v-projects{height:var(--h);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none;outline:0}
+[data-laas] #v-projects::-webkit-scrollbar{display:none}
+[data-laas] .pr,[data-laas] .pr:last-child{height:100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+/* Papirballerinaen (side/ballerina.js). Ligger stille oven på alle projekterne. */
+#ballerina{display:none;position:fixed;z-index:5;right:1vw;bottom:calc(var(--bar) + 3vh);height:min(78vh,56vw);aspect-ratio:.86;pointer-events:none;opacity:0;transition:opacity .8s}
+#ballerina[data-klar]{opacity:1}[data-ballerina=projects][data-view=projects] #ballerina,[data-ballerina=clothing][data-view=clothing] #ballerina{display:block}
+/* Clothing: to forskudte rækker og fire ord til sidst */
+#v-clothing{
+  --foer:13vh;       /* fra menuen til det første stykke tøj */
+  --mellem:34vh;     /* mellem stykkerne i samme række */
+  --forskudt:56vh;   /* hvor langt højre række er rykket ned */
+  --hoej:calc((var(--h) - var(--top))*.82);   /* højden på et stykke med stoerrelse 1 */
+}
+#raekker{display:grid;grid-template-columns:1fr 1fr;column-gap:15vw;padding:calc(var(--top) + var(--foer)) var(--kant) 72px}
+.raekke{display:flex;flex-direction:column;gap:var(--mellem);align-items:flex-end}.raekke+.raekke{align-items:flex-start;padding-top:var(--forskudt)}
+.stk{margin:0;display:grid;justify-items:center}.stk button{display:block}.stk img{display:block;height:calc(var(--hoej)*var(--g));width:auto;max-width:100%;object-fit:contain}
+.stk figcaption,#ord{font:normal 400 15px/1.2 "Bodoni",serif}.stk figcaption{margin-top:16px;letter-spacing:.24em;text-align:center;max-width:36vw}
+/* Frans' fire ord står oven på hinanden nederst til venstre og hører til siden, så man møder dem til sidst */
+#ord{margin:auto 0 0;align-self:flex-start;display:flex;flex-direction:column;align-items:flex-start;font-size:10vw;line-height:.88;letter-spacing:-.035em;white-space:nowrap}
+/* Et stykke tøj i stor visning */
+#stor{border:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;padding:24px var(--kant);background:#fff;color:#000}
+#stor[open]{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:3vw}
+#stor img{width:100%;height:calc(100vh - 48px);object-fit:contain}#stor .om{display:flex;flex-direction:column;justify-content:space-between}
+#stor h2{font:italic 400 clamp(32px,4vw,64px)/1.04 "Bodoni";margin:0;text-wrap:balance}#stor p{margin:.5em 0 0;font-size:18px}#stor a{display:inline-block;padding:8px 0}
+#stor button{padding:8px 0;font-size:17px}#stor button:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}#stor .luk{align-self:flex-end}#stor .knapper{display:flex;gap:28px}
+/* Contact */
+#v-contact img{position:fixed;left:0;top:0;width:100%;height:var(--h);object-fit:cover;object-position:60% 40%}
+#v-contact div{position:fixed;left:10%;top:34%;display:grid;gap:10px;justify-items:start;font-size:18px}#v-contact a{padding:8px 0}
+@media(max-width:800px){
+ /* Toppen er ens på alle sider */
+ .navn{padding:4px 0}.navn .logo.m{width:43.04%}.navn .logo.e{width:54%}
+ #v-forside{padding-top:calc(var(--top) - 46px)}#v-forside div::before{height:90px}
+ .pr h2{letter-spacing:.16em}.ti{max-width:none;right:var(--kant);bottom:184px}.inf{left:var(--kant);right:var(--kant);transform:none;width:auto;text-align:left;bottom:auto;top:calc(100% - 174px)}
+ /* Hver tekst står helt nede ved bunden, uanset hvor lang den er. */
+ body:not([data-ballerina=projects]) .pr{display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--kant) 22px}
+ body:not([data-ballerina=projects]) .pr :is(.ti,.inf){position:relative;inset:auto}body:not([data-ballerina=projects]) .pr .inf{margin-top:10px}
+ .pr::after{inset:24% 0 0;background:linear-gradient(var(--skygge-bund-mobil))}
+ #raekker{display:flex;flex-direction:column;gap:136px;padding:calc(var(--top) + 84px) 16px 72px}#v-clothing{--hoej:104vw}
+ .raekke{display:contents}.stk{max-width:80vw;order:var(--n);align-self:flex-start}.raekke+.raekke .stk{align-self:flex-end}
+ /* Hun danser nederst i højre hjørne. Teksten rykker op og bliver smallere, så de står ved siden af hinanden. */
+ #ballerina{right:-26px;bottom:calc(var(--bar) + 10px);height:240px}
+ [data-ballerina=projects] .ti{bottom:260px}[data-ballerina=projects] .inf{top:calc(100% - 250px);right:auto;width:52vw}
+ .stk figcaption{font-size:14px}.stk figcaption{letter-spacing:.06em;max-width:none}#ord{order:99;font-size:20vw;margin-left:-2px}
+ #stor[open]{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:14px;padding:14px 16px 20px}#stor img{height:100%;min-height:0}#stor .om{gap:16px}#stor .luk{position:absolute;right:16px;top:8px;background:#fff;padding:8px 12px}
+ #v-contact div{left:var(--kant);top:auto;bottom:calc(var(--bar) + 26px)}
+}
+/* De allermindste telefoner */
+@media(max-width:350px){#ballerina{right:-34px;height:200px}[data-ballerina=projects] .ti{bottom:290px}[data-ballerina=projects] .inf{top:calc(100% - 280px);width:58vw}}
+/* Ballerinaen i tøjet: hun står fast midt på siden, og tøjet glider ind foran hende */
+[data-ballerina=clothing] #ballerina{z-index:-1;left:55vw;right:auto;transform:translateX(-50%);height:min(74vh,52vw);bottom:4vh}
+@media(max-width:800px){[data-ballerina=clothing] #ballerina{left:50vw;height:min(62vh,120vw);bottom:12vh}}

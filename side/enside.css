@@ -1,0 +1,25 @@
+/* Clothing: tøjet i én række til venstre, og ballerinaen bliver stående til højre. Almindelig, fri scroll. */
+#raekker{display:flex;flex-direction:column;align-items:center;gap:26vh;width:50%;padding:calc(var(--top) + 6vh) 0 40px var(--kant)}
+.raekke{display:contents}.stk{order:var(--n)}
+.stk img{height:auto;max-height:calc(var(--hoej)*var(--g));max-width:44vw}
+#ord{order:99;margin:0;align-self:flex-start}
+/* Hun måles fra toppen og med faste skærmhøjder (--lille-h og --stor-h i stil.css). Mål fra bunden eller i dvh får hende til at rykke sig,
+   hver gang telefonens adresselinje viser eller gemmer sig. Det samme gælder størrelsen på tøjet. */
+#v-clothing{--hoej:calc((var(--lille-h) - var(--top))*.82)}
+[data-ballerina=clothing] #ballerina{--hun:min(80vh,54vw,calc((var(--lille-h) - var(--top))*.92));height:var(--hun);left:74vw;bottom:auto;top:calc(var(--top) + (var(--lille-h) - var(--top) - var(--hun))/2)}
+/* Telefon og tablet: man scroller frit inde i siden i stedet for at scrolle selve browseren. Så folder Safari ikke sin bjælke sammen,
+   og toppen hopper ikke. Det er samme greb som på Projects, bare uden at låse. */
+@media(max-width:800px),(pointer:coarse){
+ #v-clothing{height:var(--h);overflow:hidden auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ #v-clothing::-webkit-scrollbar{display:none}
+}
+#spor{pointer-events:none}
+@media(max-width:800px){
+ #v-clothing{--hoej:104vw}
+ #raekker{width:auto;align-items:flex-start;gap:130px;padding:calc(var(--top) + 34px) 16px 28px}
+ .stk,.raekke+.raekke .stk{align-self:flex-start;max-width:58vw}.stk img{max-width:58vw}
+ /* Hun står fast, mens tøjet scroller forbi. Først når de store ord når op til hende, følger hun med dem, så hun aldrig dækker dem */
+ #raekker{position:relative}
+ #spor{overflow:clip;position:absolute;z-index:-1;inset:0 0 calc(70.4vw + 38px)}
+ [data-ballerina=clothing] #ballerina{position:sticky;left:auto;margin-left:77vw;height:62vw;top:max(calc(var(--stor-h) - 132.4vw - 38px),calc(var(--top) + 4px))}
+}
